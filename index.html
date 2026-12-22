@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#f6efe5" />
+  <meta name="description" content="Тёплое поздравление с днём рождения для самого родного человека." />
+  <title>С днём рождения, мамочка!</title>
+
+  <style>
+    :root {
+      --paper: #fffaf2;
+      --cream: #f6efe5;
+      --ink: #51433b;
+      --muted: #958477;
+      --rose: #bd8277;
+      --rose-dark: #98645d;
+      --sage: #87917a;
+      --line: rgba(116, 91, 72, .14);
+      --shadow: 0 24px 70px rgba(87, 64, 48, .11);
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100svh;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 8% 12%, rgba(220, 190, 169, .24), transparent 34%),
+        radial-gradient(ellipse at 92% 22%, rgba(183, 193, 166, .22), transparent 31%),
+        radial-gradient(ellipse at 50% 100%, rgba(220, 190, 169, .2), transparent 40%),
+        var(--cream);
+      font-family: Georgia, "Times New Roman", serif;
+      overflow-x: hidden;
+      overflow-x: clip;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: .18;
+      z-index: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E");
+    }
+
+    .page {
+      position: relative;
+      z-index: 1;
+      width: min(1120px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: 66px 0 42px;
+    }
+
+    /* Заголовок */
+    .hero {
+      text-align: center;
+      margin-bottom: 42px;
+      animation: rise .9s ease both;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      color: var(--rose-dark);
+      font: 600 10px/1.2 Arial, sans-serif;
+      letter-spacing: .27em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before,
+    .eyebrow::after {
+      content: "";
+      width: 28px;
+      height: 1px;
+      background: #c9a69a;
+    }
+
+    h1 {
+      margin: 18px 0 12px;
+      font-size: clamp(43px, 7.4vw, 82px);
+      line-height: .99;
+      font-weight: 400;
+      letter-spacing: -.055em;
+      color: #6d5147;
+    }
+
+    h1 em { color: var(--rose); font-weight: 400; }
+
+    .subtitle {
+      margin: 0 auto;
+      max-width: 480px;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.7;
+      font-style: italic;
+    }
+
+    /* Галерея */
+    .gallery-wrap {
+      position: relative;
+      margin: 0 auto 58px;
+      max-width: 1000px;
+      width: 100%;
+    }
+
+    .gallery-label {
+      text-align: center;
+      color: #a18d7e;
+      font: 10px/1.4 Arial, sans-serif;
+      text-transform: uppercase;
+      letter-spacing: .24em;
+      margin-bottom: 20px;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 17px;
+      align-items: start;
+      width: 100%;
+    }
+
+    .photo {
+      position: relative;
+      margin: 0;
+      min-width: 0;
+      padding: 8px;
+      background: rgba(255, 253, 248, .96);
+      box-shadow: 0 9px 26px rgba(88, 64, 48, .13);
+      border: 1px solid rgba(255,255,255,.85);
+      transition: transform .35s ease, box-shadow .35s ease;
+    }
+
+    /* Небольшие наклоны в стиле Polaroid на больших экранах */
+    .photo:nth-child(1)  { transform: rotate(-3deg) translateY(8px); }
+    .photo:nth-child(2)  { transform: rotate(2deg) translateY(0); }
+    .photo:nth-child(3)  { transform: rotate(-1.5deg) translateY(13px); }
+    .photo:nth-child(4)  { transform: rotate(2.5deg) translateY(2px); }
+    .photo:nth-child(5)  { transform: rotate(-2deg) translateY(11px); }
+    .photo:nth-child(6)  { transform: rotate(2deg) translateY(3px); }
+    .photo:nth-child(7)  { transform: rotate(-2.5deg) translateY(5px); }
+    .photo:nth-child(8)  { transform: rotate(1.5deg) translateY(12px); }
+    .photo:nth-child(9)  { transform: rotate(-1deg) translateY(1px); }
+    .photo:nth-child(10) { transform: rotate(2.5deg) translateY(9px); }
+
+    .photo img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      background: #eee2d4;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .photo:hover {
+        z-index: 2;
+        transform: translateY(-8px) rotate(0) scale(1.045);
+        box-shadow: 0 18px 34px rgba(88,64,48,.18);
+      }
+    }
+
+    /* Письмо */
+    .letter-section {
+      max-width: 760px;
+      width: 100%;
+      margin: 0 auto;
+      animation: rise 1s .12s ease both;
+    }
+
+    .letter-kicker {
+      text-align: center;
+      margin-bottom: -12px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .letter-kicker span {
+      display: inline-block;
+      padding: 9px 20px;
+      border: 1px solid rgba(189,130,119,.36);
+      border-radius: 30px;
+      color: var(--rose-dark);
+      background: #f8eee5;
+      font: 10px/1 Arial, sans-serif;
+      letter-spacing: .23em;
+      text-transform: uppercase;
+    }
+
+    .letter {
+      position: relative;
+      padding: clamp(34px, 6.3vw, 66px) clamp(25px, 8vw, 84px) 48px;
+      background:
+        linear-gradient(rgba(255,252,246,.95), rgba(255,250,241,.97)),
+        repeating-linear-gradient(0deg, transparent 0, transparent 31px, rgba(160,128,105,.06) 32px);
+      border: 1px solid rgba(153, 119, 94, .2);
+      box-shadow: var(--shadow);
+      border-radius: 3px;
+    }
+
+    .letter::before,
+    .letter::after {
+      content: "";
+      position: absolute;
+      width: 54px;
+      height: 54px;
+      opacity: .5;
+      background: no-repeat center / contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Cpath d='M8 49C21 38 23 24 49 9M20 37C11 35 8 28 9 21c9 1 15 6 16 14M31 25c-1-9 4-15 13-18 2 9-2 16-11 20' fill='none' stroke='%23b58f7d' stroke-width='1.3' stroke-linecap='round'/%3E%3C/svg%3E");
+    }
+
+    .letter::before { top: 17px; left: 18px; }
+    .letter::after { bottom: 17px; right: 18px; transform: rotate(180deg); }
+
+    .letter h2 {
+      text-align: center;
+      margin: 0 0 29px;
+      color: #76584e;
+      font-size: clamp(29px, 4.5vw, 42px);
+      font-weight: 400;
+      letter-spacing: -.035em;
+    }
+
+    .letter-copy {
+      color: #62534b;
+      font-size: clamp(16px, 2vw, 18px);
+      line-height: 1.95;
+      overflow-wrap: break-word;
+    }
+
+    .letter-copy p { margin: 0 0 17px; }
+    .letter-copy .greeting {
+      color: var(--rose-dark);
+      font-size: 21px;
+      font-style: italic;
+    }
+
+    .signature {
+      margin-top: 31px;
+      text-align: right;
+      color: #8e6b60;
+      font-size: 22px;
+      font-style: italic;
+      line-height: 1.5;
+    }
+
+    .signature small {
+      display: block;
+      margin-top: 4px;
+      color: #a28d7e;
+      font: 10px/1.5 Arial, sans-serif;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+
+    /* Нижняя часть */
+    .bottom-note {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      margin: 35px 0 0;
+      color: #a48f80;
+      font-size: 13px;
+      font-style: italic;
+      text-align: center;
+    }
+
+    .bottom-note svg {
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+      fill: #c58d82;
+    }
+
+    footer {
+      margin-top: 56px;
+      text-align: center;
+      color: #b19e90;
+      font: 9px/1.5 Arial, sans-serif;
+      letter-spacing: .24em;
+      text-transform: uppercase;
+    }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Планшеты */
+    @media (max-width: 850px) {
+      .page {
+        width: min(calc(100% - 40px), 700px);
+        padding-top: 54px;
+      }
+
+      .hero { margin-bottom: 37px; }
+
+      .gallery {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+        max-width: 620px;
+        margin: 0 auto;
+      }
+
+      .photo:nth-child(4)  { transform: rotate(2deg) translateY(8px); }
+      .photo:nth-child(5)  { transform: rotate(-2deg) translateY(0); }
+      .photo:nth-child(6)  { transform: rotate(1.5deg) translateY(10px); }
+      .photo:nth-child(7)  { transform: rotate(-2deg) translateY(8px); }
+      .photo:nth-child(8)  { transform: rotate(2deg) translateY(0); }
+      .photo:nth-child(9)  { transform: rotate(-1.5deg) translateY(10px); }
+      .photo:nth-child(10) { transform: rotate(1.5deg) translateY(3px); }
+
+      .letter-section { max-width: 680px; }
+    }
+
+    /* Телефоны */
+    @media (max-width: 520px) {
+      .page {
+        width: calc(100% - 28px);
+        padding-top: 38px;
+        padding-bottom: 30px;
+      }
+
+      .hero { margin-bottom: 31px; }
+
+      .eyebrow {
+        font-size: 9px;
+        letter-spacing: .19em;
+        gap: 8px;
+      }
+
+      .eyebrow::before,
+      .eyebrow::after { width: 19px; }
+
+      h1 {
+        font-size: clamp(37px, 10.5vw, 54px);
+        line-height: 1.04;
+        margin: 16px 0 12px;
+      }
+
+      .subtitle {
+        max-width: 340px;
+        font-size: 14px;
+        line-height: 1.65;
+        padding: 0 5px;
+      }
+
+      .gallery-wrap { margin-bottom: 42px; }
+
+      .gallery-label {
+        font-size: 9px;
+        letter-spacing: .16em;
+        margin-bottom: 17px;
+      }
+
+      .gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        width: 100%;
+        max-width: 400px;
+        margin: 0 auto;
+      }
+
+      /* Ровные фотографии на мобильных экранах */
+      .photo,
+      .photo:nth-child(n) {
+        padding: 6px;
+        transform: none;
+        min-width: 0;
+      }
+
+      .photo img {
+        width: 100%;
+        aspect-ratio: 4 / 5;
+        object-fit: cover;
+      }
+
+      .letter-section { width: 100%; }
+
+      .letter-kicker span {
+        padding: 9px 15px;
+        font-size: 9px;
+        letter-spacing: .17em;
+      }
+
+      .letter { padding: 46px 23px 36px; }
+
+      .letter::before {
+        top: 10px;
+        left: 9px;
+        width: 36px;
+        height: 36px;
+      }
+
+      .letter::after {
+        bottom: 9px;
+        right: 9px;
+        width: 36px;
+        height: 36px;
+      }
+
+      .letter h2 {
+        font-size: clamp(27px, 7.5vw, 34px);
+        line-height: 1.2;
+        margin-bottom: 23px;
+      }
+
+      .letter-copy {
+        font-size: 16px;
+        line-height: 1.82;
+      }
+
+      .letter-copy p { margin-bottom: 16px; }
+      .letter-copy .greeting { font-size: 19px; }
+      .signature { margin-top: 25px; font-size: 21px; }
+
+      .bottom-note {
+        gap: 9px;
+        margin-top: 28px;
+        font-size: 12px;
+      }
+
+      .bottom-note svg {
+        width: 14px;
+        height: 14px;
+      }
+
+      footer {
+        margin-top: 39px;
+        font-size: 8px;
+        letter-spacing: .18em;
+      }
+    }
+
+    /* Очень маленькие экраны */
+    @media (max-width: 360px) {
+      .page {
+        width: calc(100% - 22px);
+        padding-top: 31px;
+      }
+
+      h1 { font-size: 37px; }
+      .gallery { gap: 9px; }
+
+      .photo,
+      .photo:nth-child(n) { padding: 5px; }
+
+      .letter { padding: 43px 18px 32px; }
+      .letter-copy { font-size: 15px; line-height: 1.8; }
+      .letter h2 { font-size: 27px; }
+      .letter-copy .greeting { font-size: 18px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="page">
+
+    <header class="hero">
+      <div class="eyebrow">для самого родного человека</div>
+      <h1>С днём рождения,<br><em>мамочка!</em></h1>
+      <p class="subtitle">Самые тёплые воспоминания — те, в которых мы рядом.</p>
+    </header>
+
+    <section class="gallery-wrap" aria-label="Наши фотографии">
+      <div class="gallery-label">немного наших счастливых мгновений</div>
+
+      <div class="gallery">
+        <figure class="photo">
+          <img src="images/photo1.jpg" alt="Наше фото № 1" loading="lazy" decoding="async" />
+        </figure>
+        <figure class="photo">
+          <img src="images/photo2.jpg" alt="Наше фото № 2" loading="lazy" decoding="async" />
+        </figure>
+        <figure class="photo">
+          <img src="images/photo3.jpg" alt="Наше фото № 3" loading="lazy" decoding="async" />
+        </figure>
+        <figure class="photo">
+          <img src="images/photo4.jpg" alt="Наше фото № 4" loading="lazy" decoding="async" />
+        </figure>
+        <figure class="photo">
+          <img src="images/photo5.jpg" alt="Наше фото № 5" loading="lazy" decoding="async" />
+        </figure>
+        <figure class="photo">
+          <img src="images/photo11.jpg" alt="Наше фото № 6" loading="lazy" decoding="async" />
+        </figure>
+        <figure class="photo">
+          <img src="images/photo7.jpg" alt="Наше фото № 7" loading="lazy" decoding="async" />
+        </figure>
+        <figure class="photo">
+          <img src="images/photo12.jpg" alt="Наше фото № 8" loading="lazy" decoding="async" />
+        </figure>
+        <figure class="photo">
+          <img src="images/photo9.jpg" alt="Наше фото № 9" loading="lazy" decoding="async" />
+        </figure>
+        <figure class="photo">
+          <img src="images/photo10.jpg" alt="Наше фото № 10" loading="lazy" decoding="async" />
+        </figure>
+      </div>
+    </section>
+
+    <section class="letter-section" aria-label="Письмо маме">
+      <div class="letter-kicker"><span>несколько слов от сердца</span></div>
+
+      <article class="letter">
+        <h2>Мама, это для тебя</h2>
+
+        <div class="letter-copy">
+          <p class="greeting">Мам, с днём рождения!</p>
+
+          <p>
+            Мам, я хочу пожелать тебе самого главного: долгой, счастливой и спокойной жизни.
+            Пусть здоровье никогда тебя не подводит, пусть все беды и неприятности обходят стороной,
+            а впереди будет ещё много-много прекрасных лет, наполненных радостью, улыбками и приятными событиями.
+          </p>
+
+          <p>
+            Я очень хочу, чтобы ты чаще улыбалась, меньше переживала по пустякам и никогда не забывала,
+            насколько ты особенный и дорогой человек. Чтобы рядом с тобой всегда были люди, которые
+            искренне тебя ценят, уважают, любят и умеют отвечать тебе той же добротой, которую ты даришь
+            окружающим. Ты заслуживаешь именно такого отношения, искреннего, тёплого и настоящего.
+          </p>
+
+          <p>
+            Ещё я очень хочу, чтобы в твоей жизни было много путешествий. Чтобы ты увидела места,
+            о которых мечтала, познакомилась с новыми городами, странами и культурами, получила массу
+            незабываемых впечатлений. И, конечно, мне хочется, чтобы мы с тобой вместе посетили ещё
+            много красивых мест, сделали новые фотографии и собрали целую коллекцию воспоминаний,
+            которые будем с улыбкой вспоминать спустя годы.
+          </p>
+
+          <p>
+            Желаю тебе никогда не откладывать собственное счастье на потом. Находить время для себя,
+            заниматься тем, что приносит удовольствие, исполнять свои желания и позволять себе всё то
+            хорошее, чего ты давно хотела. Ведь жизнь дана не только для забот и обязанностей,
+            но и для того, чтобы наслаждаться ею.
+          </p>
+
+          <p>
+            И ещё я хочу, чтобы ты всегда знала одну простую вещь: ты очень важна для меня.
+            Я люблю тебя, ценю и искренне хочу видеть тебя счастливой. Неважно, сколько нам лет
+            и как меняется жизнь, ты всегда будешь моей мамой — одним из самых дорогих людей в моей жизни.
+          </p>
+
+          <p>
+            Пусть впереди нас ждёт ещё огромное количество совместных моментов, поездок, разговоров,
+            смеха и счастливых дней. Пусть у нас будет как можно больше поводов собираться вместе
+            и просто радоваться тому, что мы есть друг у друга.
+          </p>
+
+          <p>
+            <strong>С днём рождения, мамочка! Я очень тебя люблю. Будь здорова, счастлива и всегда помни,
+            что ты заслуживаешь всего самого прекрасного. ❤️</strong>
+          </p>
+        </div>
+
+        <div class="signature">
+          Твой сын
+          <small>с любовью, всегда</small>
+        </div>
+      </article>
+    </section>
+
+    <div class="bottom-note">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 21s-8.5-5.2-8.5-12A4.5 4.5 0 0 1 12 6.5 4.5 4.5 0 0 1 20.5 9c0 6.8-8.5 12-8.5 12Z" />
+      </svg>
+      <span>Самое дорогое — это быть семьёй.</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 21s-8.5-5.2-8.5-12A4.5 4.5 0 0 1 12 6.5 4.5 4.5 0 0 1 20.5 9c0 6.8-8.5 12-8.5 12Z" />
+      </svg>
+    </div>
+
+    <footer>сделано с любовью · для мамы</footer>
+  </main>
+</body>
+</html>
